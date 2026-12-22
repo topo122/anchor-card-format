@@ -1,7 +1,9 @@
 # Anchor Card Format v2 — Specification
 
-Status: **v2, in use.** Last changed 2026-10-25: images (§8.3, §10, §12). Before that, 2026-10-24:
-references in the note are inlined (§9), card links (§8.3), statute files (§14). This document is the **single source of truth** for the card format. Every
+Status: **v2, in use.** Last changed 2026-12-22: collapsible sections (§8.3), when apps write
+`data/insights.json` (§10), what each app supports today (§15). Before that, 2026-10-25: images (§8.3,
+§10, §12); 2026-10-24: references in the note are inlined (§9), card links (§8.3), statute files (§14).
+This document is the **single source of truth** for the card format. Every
 other document — the README, `llms.txt`, the vault templates, the plugin skill and commands, any
 app's own notes, any vault's `CLAUDE.md` / `AGENTS.md` — may *point* here but MUST NOT restate the
 rules. Where anything disagrees with this file, this file is right.
@@ -180,9 +182,11 @@ There are exactly three markers. A line is a marker when, **trimmed**, it is exa
 
 ### 8.3 Rendering
 
-The body is Markdown. Apps render a common subset (paragraphs, emphasis, lists, quotes, tables, code);
-anything they do not understand is shown as text or dropped. Apps MUST NOT execute scripts from a
-card; writers SHOULD NOT rely on raw HTML.
+The body is Markdown. Every app renders paragraphs, `**bold**`, one-level `- ` lists, `> ` quotes, tables
+and images. Some render more, such as italics, inline code, headings, fenced code and collapsible
+sections (§15).
+Anything an app does not render is shown as text or dropped. Apps MUST NOT execute scripts from a
+card; writers SHOULD NOT rely on raw HTML, with one exception: collapsible sections, below.
 
 A Markdown link whose target is a relative path to another card file (`[0511b](../norms/0511b.md)`)
 opens that card. Apps MAY show it on top of the current card, so that closing it returns to the same
@@ -205,6 +209,30 @@ down to the width of the card and never up; apps that do not show images show th
   the alt text. So **write alt text that carries the point of the picture.**
 - An image inside a sentence is not a block; apps show its alt text in the line.
 - Apps download only the images that cards point at, not every image in the vault.
+
+#### Collapsible sections
+
+Optional. A long derivation or a second example can be folded away:
+
+```markdown
+<details>
+<summary>Worked example</summary>
+
+The content is ordinary card text: tables, quotes, images and `[[id]]` work as usual.
+
+</details>
+```
+
+- `<details>` starts its line and `</details>` is alone on its line. **Leave an empty line after
+  `</summary>` and before `</details>`**; without them some apps show the Markdown inside as raw text.
+- The section starts closed. `<details open>` starts open. Use no other attributes.
+- Do not nest sections, and do not put a marker line (§8.2) inside one: a marker always switches the
+  face, which leaves the section unclosed.
+- **Always close the section.** An app that does not support sections, or meets a broken one, SHOULD show
+  the tags as text so that nothing is hidden. The Mac app does not do this yet: a missing `</details>`
+  folds everything after it into the section.
+- **Not every app folds them yet (§15).** Never hide the answer itself in one, and avoid them in a vault
+  you study on an app that does not support them.
 
 ---
 
@@ -259,7 +287,7 @@ Apps write **only** these paths, and never a card:
 | Path | Content |
 |---|---|
 | `data/reviews/YYYY-MM-DD.jsonl` | The review log. **Append-only**, one JSON object per line, split by day. Every line has at least `card_id` (the `id`, verbatim), `review_time` (Unix ms) and `review_rating` (1–4). Merging two copies of a day takes the union of lines, keyed by `card_id` + `review_time`. |
-| `data/insights.json` | Derived study statistics (weak cards etc.) for people and agents to read. |
+| `data/insights.json` | Derived study statistics (weak cards etc.) for people and agents to read. **May be absent or old**: not every app or plan writes it (§15), so check when it was last committed before relying on it. |
 | `data/fsrs.json` | Scheduler parameters. |
 
 The scheduling state of a card is recomputed from its log lines; it is not stored anywhere else.
@@ -440,6 +468,31 @@ $ python3 tools/fetch_statutes.py --out <vault>/data/statutes 民法 刑法 憲�
   on the back.
 - A norm (規範) used by several problems is one card, referenced as `**規範** [[id]]` from each
   problem card (§9). Fix the norm in that one card.
+
+---
+
+## 15. What the apps support today (informative)
+
+Checked 2026-12-22 against the versions in the stores: iOS 1.12.0, Android 0.9.0, Mac App Store 1.2.0.
+This section describes the apps, not the format: a card that uses something an app does not render is
+still a valid card.
+
+| | iPhone / iPad | Android | Mac |
+|---|---|---|---|
+| Paragraphs, `**bold**`, `- ` lists, `> ` quotes, tables | yes | yes | yes |
+| `*italic*`, inline code, `* ` and nested lists | yes | shown as typed; nesting is flattened | yes |
+| An empty `>` line between quoted lines | yes | the `>` is visible | yes |
+| Headings, fenced code, horizontal rules in the body | yes | shown as typed | yes |
+| Images (§8.3) | yes | yes | yes |
+| Collapsible sections (§8.3) | yes | **tags shown as text, content always visible** | yes |
+| Links to other cards, `[[id]]` (§9) | yes | yes | yes |
+| Statute lookup (§14) | yes | yes | yes |
+| Writes `data/reviews/` | yes | yes | yes |
+| Writes `data/insights.json` | with Anchor Pro | no | with Anchor Pro |
+| Writes `data/fsrs.json` | no (reads it) | no (reads it) | yes, when you accept optimized parameters |
+
+An iPhone, iPad or Mac that already held a review history when it first opened the December 2026
+update keeps writing `data/insights.json` without Anchor Pro. This is decided per device.
 
 ---
 
