@@ -21,6 +21,40 @@ Two datasets have the same mean. Which single number says which one is more spre
 It has the same unit as the data.
 ```
 
+## Start studying
+
+You need a GitHub account, a coding agent such as Claude Code or Codex (or your own editor), and one
+of the apps: [iPhone / iPad / Mac](https://apps.apple.com/app/id6836814239) or
+[Android](https://play.google.com/store/apps/details?id=com.zenarticle.anchor).
+
+**The short way.** Paste this to your agent. It asks what you want to learn, then does the rest:
+
+```
+Read https://www.ura-logi.com/anchor/start.txt and walk me through getting started with Anchor, step by step.
+```
+
+**By hand.** With Git, Node.js 20+ and the [GitHub CLI](https://cli.github.com) (`gh auth login` done):
+
+```bash
+git clone https://github.com/topo122/anchor-card-format
+mkdir anchor-cards && cd anchor-cards && git init -b main
+cp ../anchor-card-format/templates/{AGENTS.md,CLAUDE.md,.gitignore} .
+cp -R ../anchor-card-format/decks/statistics .          # ready-made cards; or write your own
+node ../anchor-card-format/lint/anchor-lint.mjs .       # must end with "error 0"
+git add -A && git commit -m "First cards"
+gh repo create anchor-cards --private --source . --push
+```
+
+Then, in the app: connect GitHub, enter the code in the browser, let Anchor see this one repository,
+pick it, and sync. The decks appear and you can start.
+
+**When a card is wrong**, copy its ID in the app and give it to your agent. The agent edits that file and
+opens a pull request; you read the fixed card in the app's **Changes** tab, then merge.
+
+The apps are free to use, with 5 new cards a day; reviews are never limited. Anchor Pro (a one-time
+purchase) removes that limit. Details: [documentation](https://www.ura-logi.com/en/works/anchor/docs/)
+([日本語](https://www.ura-logi.com/works/anchor/docs/)).
+
 ## The rules live in one place
 
 **[`SPEC.md`](SPEC.md) is the only document that states the format.** Everything else in this
@@ -72,7 +106,8 @@ to read `SPEC.md` before writing.
 | [`lint/`](lint/) | Reference linter (generated). |
 | [`tools/`](tools/) | `fetch_statutes.py`: builds statute files from e-Gov (copied). |
 | [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, `.gitignore` for a vault root. |
-| [`examples/`](examples/) | Lint-clean cards in four subjects, and a statute file for the law cards. |
+| [`examples/`](examples/) | Lint-clean cards in four subjects, and a statute file for the law cards. They show the format. |
+| [`decks/`](decks/) | Ready-made cards to study, in Japanese: 245 English words and 77 statistics cards. Copy a folder into your vault. |
 | [`skills/`](skills/), [`commands/`](commands/), [`hooks/`](hooks/) | The Claude Code plugin. |
 
 ## License
