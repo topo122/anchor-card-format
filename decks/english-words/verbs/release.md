@@ -20,6 +20,6 @@ The band will **release** two songs before the tour.
 
 <!-- note -->
 
-人なら「解放する」、手のブレーキなら「外す」。
+人なら「解放する」、サイドブレーキなら「外す」。
 
 出典：自作（例文・訳・説明とも）。

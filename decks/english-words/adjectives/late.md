@@ -20,6 +20,6 @@ The **late** owner loved this garden.
 
 <!-- note -->
 
-the late の形で人の前に置く。
+the late owner や my late father のように、名詞の前に置く。
 
 出典：自作（例文・訳・説明とも）。

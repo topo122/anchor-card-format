@@ -20,6 +20,6 @@ The driver **denied** using his phone at the time.
 
 <!-- note -->
 
-後ろは動名詞。deny someone entry は「入るのを拒む」。
+動詞を続けるなら動名詞。deny that ... や名詞も続く。deny someone entry は「入るのを拒む」。
 
 出典：自作（例文・訳・説明とも）。

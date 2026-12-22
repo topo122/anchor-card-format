@@ -6,7 +6,7 @@ tags: [英単語, 形容詞]
 
 # delicate
 
-This is a **delicate** subject, so choose your words.
+This is a **delicate** subject, so choose your words carefully.
 
 この文の **delicate** はどんな意味か。
 
@@ -14,7 +14,7 @@ This is a **delicate** subject, so choose your words.
 
 **慎重に扱うべき、微妙な**
 
-これは慎重を要する話題だから、言葉を選びなさい。
+これは慎重を要する話題だから、言葉は慎重に選びなさい。
 
 芯の意味：細くてこわれやすい
 

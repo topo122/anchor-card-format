@@ -20,6 +20,6 @@ Few people are **aware** of this exit.
 
 <!-- note -->
 
-名詞の前には置かない。後ろは of か that 節。
+名詞の前にはふつう置かない。後ろは of か that 節。
 
 出典：自作（例文・訳・説明とも）。

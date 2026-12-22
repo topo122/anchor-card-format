@@ -33,17 +33,23 @@ of the apps: [iPhone / iPad / Mac](https://apps.apple.com/app/id6836814239) or
 Read https://www.ura-logi.com/anchor/start.txt and walk me through getting started with Anchor, step by step.
 ```
 
-**By hand.** With Git, Node.js 20+ and the [GitHub CLI](https://cli.github.com) (`gh auth login` done):
+**By hand.** You need Git, Node.js 20+ and the [GitHub CLI](https://cli.github.com) (run `gh auth login`
+once). This starts from the ready-made statistics cards in [`decks/`](decks/) (in Japanese); put your own
+cards there instead if you have some.
 
 ```bash
 git clone https://github.com/topo122/anchor-card-format
 mkdir anchor-cards && cd anchor-cards && git init -b main
 cp ../anchor-card-format/templates/{AGENTS.md,CLAUDE.md,.gitignore} .
-cp -R ../anchor-card-format/decks/statistics .          # ready-made cards; or write your own
-node ../anchor-card-format/lint/anchor-lint.mjs .       # must end with "error 0"
+sed -i.bak 's|<path-to>|..|' CLAUDE.md && rm CLAUDE.md.bak
+cp -R ../anchor-card-format/decks/statistics .
+node ../anchor-card-format/lint/anchor-lint.mjs .
 git add -A && git commit -m "First cards"
 gh repo create anchor-cards --private --source . --push
 ```
+
+The lint line should report 77 files (`77 ファイル`) and `error 0`. The `sed` line writes the linter's path
+into `CLAUDE.md`, so your agent can run it later.
 
 Then, in the app: connect GitHub, enter the code in the browser, let Anchor see this one repository,
 pick it, and sync. The decks appear and you can start.
@@ -52,7 +58,8 @@ pick it, and sync. The decks appear and you can start.
 opens a pull request; you read the fixed card in the app's **Changes** tab, then merge.
 
 The apps are free to use, with 5 new cards a day; reviews are never limited. Anchor Pro (a one-time
-purchase) removes that limit. Details: [documentation](https://www.ura-logi.com/en/works/anchor/docs/)
+purchase) removes that limit and, on iPhone, iPad and Mac, adds tools that hand your weak cards to your
+agent. Details: [documentation](https://www.ura-logi.com/en/works/anchor/docs/)
 ([日本語](https://www.ura-logi.com/works/anchor/docs/)).
 
 ## The rules live in one place

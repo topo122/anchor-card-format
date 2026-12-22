@@ -182,8 +182,9 @@ There are exactly three markers. A line is a marker when, **trimmed**, it is exa
 
 ### 8.3 Rendering
 
-The body is Markdown. Apps render a common subset: paragraphs, emphasis, inline code, bullet lists,
-quotes, tables and images. Some also render headings, fenced code and collapsible sections (§15).
+The body is Markdown. Every app renders paragraphs, `**bold**`, one-level `- ` lists, `> ` quotes, tables
+and images. Some render more, such as italics, inline code, headings, fenced code and collapsible
+sections (§15).
 Anything an app does not render is shown as text or dropped. Apps MUST NOT execute scripts from a
 card; writers SHOULD NOT rely on raw HTML, with one exception: collapsible sections, below.
 
@@ -227,8 +228,9 @@ The content is ordinary card text: tables, quotes, images and `[[id]]` work as u
 - The section starts closed. `<details open>` starts open. Use no other attributes.
 - Do not nest sections, and do not put a marker line (§8.2) inside one: a marker always switches the
   face, which leaves the section unclosed.
-- When a section is unclosed or nested, or the app does not support sections, the content MUST stay
-  readable. Apps show the tags as text rather than hide anything.
+- **Always close the section.** An app that does not support sections, or meets a broken one, SHOULD show
+  the tags as text so that nothing is hidden. The Mac app does not do this yet: a missing `</details>`
+  folds everything after it into the section.
 - **Not every app folds them yet (§15).** Never hide the answer itself in one, and avoid them in a vault
   you study on an app that does not support them.
 
@@ -477,7 +479,9 @@ still a valid card.
 
 | | iPhone / iPad | Android | Mac |
 |---|---|---|---|
-| Paragraphs, emphasis, bullet lists, quotes, tables | yes | yes | yes |
+| Paragraphs, `**bold**`, `- ` lists, `> ` quotes, tables | yes | yes | yes |
+| `*italic*`, inline code, `* ` and nested lists | yes | shown as typed; nesting is flattened | yes |
+| An empty `>` line between quoted lines | yes | the `>` is visible | yes |
 | Headings, fenced code, horizontal rules in the body | yes | shown as typed | yes |
 | Images (§8.3) | yes | yes | yes |
 | Collapsible sections (§8.3) | yes | **tags shown as text, content always visible** | yes |
@@ -487,8 +491,8 @@ still a valid card.
 | Writes `data/insights.json` | with Anchor Pro | no | with Anchor Pro |
 | Writes `data/fsrs.json` | no (reads it) | no (reads it) | yes, when you accept optimized parameters |
 
-People who already had a review history when the free plan changed in December 2026 keep
-`data/insights.json` without Anchor Pro.
+An iPhone, iPad or Mac that already held a review history when it first opened the December 2026
+update keeps writing `data/insights.json` without Anchor Pro. This is decided per device.
 
 ---
 

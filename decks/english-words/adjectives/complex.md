@@ -20,6 +20,6 @@ The rules are more **complex** than they look.
 
 <!-- note -->
 
-部品が多くて複雑なのが complex。わざと難しくされた感じは complicated。
+部品が多く入り組んでいるのが complex。complicated は「ややこしくて扱いにくい」という感じが強い。
 
 出典：自作（例文・訳・説明とも）。

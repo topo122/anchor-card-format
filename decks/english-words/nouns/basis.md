@@ -6,7 +6,7 @@ tags: [英単語, 名詞]
 
 # basis
 
-The rooms are given out on a first-come **basis**.
+The rooms are given out on a first-come, first-served **basis**.
 
 この文の **basis** はどんな意味か。
 

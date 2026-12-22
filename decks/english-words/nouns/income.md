@@ -20,6 +20,6 @@ Half of my **income** goes to rent.
 
 <!-- note -->
 
-反対は expenses（支出）。数の大小は high / low で表す。
+反対は expenses（支出）。額の大小は high / low で表す。
 
 出典：自作（例文・訳・説明とも）。

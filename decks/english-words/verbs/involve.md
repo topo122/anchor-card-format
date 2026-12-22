@@ -20,6 +20,6 @@ My new job **involves** a lot of driving.
 
 <!-- note -->
 
-後ろは動名詞。be involved in は「〜に関わっている」。
+動詞を続けるなら動名詞。be involved in は「〜に関わっている」。
 
 出典：自作（例文・訳・説明とも）。

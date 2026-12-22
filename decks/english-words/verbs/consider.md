@@ -20,6 +20,6 @@ Have you **considered** taking the night bus?
 
 <!-- note -->
 
-後ろは動名詞。consider A (to be) B は「AをBだと見なす」。
+動詞を続けるなら動名詞。consider A (to be) B は「AをBだと見なす」。
 
 出典：自作（例文・訳・説明とも）。

@@ -20,6 +20,6 @@ I take the back road to **avoid** the morning traffic.
 
 <!-- note -->
 
-後ろは動名詞。avoid driving とは言うが avoid to drive とは言わない。
+動詞を続けるなら動名詞。avoid driving とは言うが avoid to drive とは言わない。
 
 出典：自作（例文・訳・説明とも）。
