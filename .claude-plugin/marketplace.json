@@ -8,7 +8,7 @@
     {
       "name": "anchor",
       "source": "./",
-      "description": "Write and repair Anchor Card Format v2 flashcards: authoring skill, /anchor:new-card, /anchor:fix-card, and a lint-on-write hook."
+      "description": "Write and repair Anchor Card Format v2 flashcards: authoring skill, /anchor:new-card, /anchor:fix-card, /anchor:fix (live fix requests from the app), /anchor:now, and a lint-on-write hook."
     }
   ]
 }

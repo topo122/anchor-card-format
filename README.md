@@ -54,7 +54,8 @@ into `CLAUDE.md`, so your agent can run it later.
 Then, in the app: connect GitHub, enter the code in the browser, let Anchor see this one repository,
 pick it, and sync. The decks appear and you can start.
 
-**When a card is wrong**, copy its ID in the app and give it to your agent. The agent edits that file and
+**When a card is wrong**, copy its ID in the app and give it to your agent (or let a waiting session
+[fix it as you review](#plugin-for-claude-code-optional)). The agent edits that file and
 opens a pull request; you read the fixed card in the app's **Changes** tab, then merge.
 
 The apps are free to use, with 5 new cards a day; reviews are never limited. Anchor Pro (a one-time
@@ -101,6 +102,19 @@ $ python3 tools/fetch_statutes.py --out path/to/your/vault/data/statutes 民法 
 Adds the `anchor-cards` skill (the writing procedure), `/anchor:new-card`, `/anchor:fix-card`, and a
 hook that lints a card right after it is written.
 
+**Fix cards while you review.** Open Claude Code in your card repository and run `/anchor:fix`. When you
+tap **Request a fix** (直してほしい) on a card in the app, that session gets the request within seconds,
+edits the card, and opens a pull request; the app tells you when it is done. Nothing is merged for you.
+
+- Needs Python 3, the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`), and app version
+  1.14.0 (iPhone / iPad), 0.10.0 (Android) or 1.3.0 (Mac) or later. The button is part of Anchor Pro.
+- Requests travel through a separate branch, `anchor-requests`, of your own repository; the cards' branch
+  is not touched. If the repository is public, the notes you type are public too.
+- One session per repository: a session started later on the same computer takes over.
+
+`/anchor:now` (Mac) follows the card on screen and writes a one-page summary of it. Turn on the agent
+link in the app's settings first.
+
 Without the plugin, copy [`templates/`](templates/) into your vault root: `AGENTS.md` tells any agent
 to read `SPEC.md` before writing.
 
@@ -115,7 +129,7 @@ to read `SPEC.md` before writing.
 | [`templates/`](templates/) | `AGENTS.md`, `CLAUDE.md`, `.gitignore` for a vault root. |
 | [`examples/`](examples/) | Lint-clean cards in four subjects, and a statute file for the law cards. They show the format. |
 | [`decks/`](decks/) | Ready-made cards to study, in Japanese: 245 English words and 77 statistics cards. Copy a folder into your vault. |
-| [`skills/`](skills/), [`commands/`](commands/), [`hooks/`](hooks/) | The Claude Code plugin. |
+| [`skills/`](skills/), [`commands/`](commands/), [`hooks/`](hooks/), [`scripts/`](scripts/) | The Claude Code plugin. |
 
 ## License
 
