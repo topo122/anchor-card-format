@@ -290,6 +290,10 @@ Apps write **only** these paths, and never a card:
 | `data/insights.json` | Derived study statistics (weak cards etc.) for people and agents to read. **May be absent or old**: not every app or plan writes it (§15), so check when it was last committed before relying on it. |
 | `data/fsrs.json` | Scheduler parameters. |
 
+An app may also write fix requests (`requests/<id>.json`) to a separate branch named `anchor-requests`,
+where a waiting agent answers with `status/<id>.json`. That branch holds no cards and is never synced.
+See the plugin (`skills/fix/`).
+
 The scheduling state of a card is recomputed from its log lines; it is not stored anywhere else.
 **The log is the only copy of the history.** Writers MUST NOT edit, sort, prune or delete anything
 under `data/` other than `data/statutes/`. Log lines for deleted cards stay.
