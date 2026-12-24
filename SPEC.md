@@ -182,9 +182,8 @@ There are exactly three markers. A line is a marker when, **trimmed**, it is exa
 
 ### 8.3 Rendering
 
-The body is Markdown. Every app renders paragraphs, `**bold**`, one-level `- ` lists, `> ` quotes, tables
-and images. Some render more, such as italics, inline code, headings, fenced code and collapsible
-sections (§15).
+The body is Markdown. The current apps all render paragraphs, `**bold**`, italics, inline code, nested
+lists, `> ` quotes, tables, images, headings, fenced code and collapsible sections (§15).
 Anything an app does not render is shown as text or dropped. Apps MUST NOT execute scripts from a
 card; writers SHOULD NOT rely on raw HTML, with one exception: collapsible sections, below.
 
@@ -231,8 +230,7 @@ The content is ordinary card text: tables, quotes, images and `[[id]]` work as u
 - **Always close the section.** An app that does not support sections, or meets a broken one, SHOULD show
   the tags as text so that nothing is hidden. The Mac app does not do this yet: a missing `</details>`
   folds everything after it into the section.
-- **Not every app folds them yet (§15).** Never hide the answer itself in one, and avoid them in a vault
-  you study on an app that does not support them.
+- **Never hide the answer itself in one.** Android 0.9.0 and earlier show the tags as text (§15).
 
 ---
 
@@ -477,26 +475,29 @@ $ python3 tools/fetch_statutes.py --out <vault>/data/statutes 民法 刑法 憲�
 
 ## 15. What the apps support today (informative)
 
-Checked 2026-12-22 against the versions in the stores: iOS 1.12.0, Android 0.9.0, Mac App Store 1.2.0.
+Checked 2026-12-25 against the versions in the stores: iOS 1.14.0, Android 0.10.0, Mac App Store 1.2.0.
 This section describes the apps, not the format: a card that uses something an app does not render is
 still a valid card.
 
 | | iPhone / iPad | Android | Mac |
 |---|---|---|---|
 | Paragraphs, `**bold**`, `- ` lists, `> ` quotes, tables | yes | yes | yes |
-| `*italic*`, inline code, `* ` and nested lists | yes | shown as typed; nesting is flattened | yes |
-| An empty `>` line between quoted lines | yes | the `>` is visible | yes |
-| Headings, fenced code, horizontal rules in the body | yes | shown as typed | yes |
+| `*italic*`, inline code, `* ` and nested lists | yes | yes | yes |
+| An empty `>` line between quoted lines | yes | yes | yes |
+| Headings, fenced code, horizontal rules in the body | yes | yes | yes |
 | Images (§8.3) | yes | yes | yes |
-| Collapsible sections (§8.3) | yes | **tags shown as text, content always visible** | yes |
+| Collapsible sections (§8.3) | yes | yes | yes |
+| An unclosed `<details>` shown as text, nothing hidden (§8.3) | yes | yes | **no: folds everything after it** |
 | Links to other cards, `[[id]]` (§9) | yes | yes | yes |
 | Statute lookup (§14) | yes | yes | yes |
 | Writes `data/reviews/` | yes | yes | yes |
 | Writes `data/insights.json` | with Anchor Pro | no | with Anchor Pro |
 | Writes `data/fsrs.json` | no (reads it) | no (reads it) | yes, when you accept optimized parameters |
+| Sends fix requests to the `anchor-requests` branch (§10) | with Anchor Pro | with Anchor Pro | from 1.3.0, with Anchor Pro |
 
 An iPhone, iPad or Mac that already held a review history when it first opened the December 2026
-update keeps writing `data/insights.json` without Anchor Pro. This is decided per device.
+update keeps writing `data/insights.json` without Anchor Pro. In the same way, a device that already
+held a review history keeps the fix requests. This is decided per device.
 
 ---
 
