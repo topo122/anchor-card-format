@@ -59,8 +59,8 @@ pick it, and sync. The decks appear and you can start.
 opens a pull request; you read the fixed card in the app's **Changes** tab, then merge.
 
 The apps are free to use, with 5 new cards a day; reviews are never limited. Anchor Pro (a one-time
-purchase) removes that limit and, on iPhone, iPad and Mac, adds tools that hand your weak cards to your
-agent. Details: [documentation](https://www.ura-logi.com/en/works/anchor/docs/)
+purchase) removes that limit, adds the **Request a fix** button used by the plugin below, and, on iPhone,
+iPad and Mac, adds tools that hand your weak cards to your agent. Details: [documentation](https://www.ura-logi.com/en/works/anchor/docs/)
 ([日本語](https://www.ura-logi.com/works/anchor/docs/)).
 
 ## The rules live in one place
