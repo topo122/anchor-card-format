@@ -1,8 +1,8 @@
 # Anchor Card Format v2 — Specification
 
-Status: **v2, in use.** Last changed 2026-12-22: collapsible sections (§8.3), when apps write
-`data/insights.json` (§10), what each app supports today (§15). Before that, 2026-10-25: images (§8.3,
-§10, §12); 2026-10-24: references in the note are inlined (§9), card links (§8.3), statute files (§14).
+Status: **v2, in use.** Last changed 2026-12-25: what the apps support today (§8.3, §15); the format
+itself is unchanged. Before that, 2026-12-22: collapsible sections (§8.3), when apps write
+`data/insights.json` (§10); 2026-10-25: images (§8.3, §10, §12); 2026-10-24: references in the note are inlined (§9), card links (§8.3), statute files (§14).
 This document is the **single source of truth** for the card format. Every
 other document — the README, `llms.txt`, the vault templates, the plugin skill and commands, any
 app's own notes, any vault's `CLAUDE.md` / `AGENTS.md` — may *point* here but MUST NOT restate the
