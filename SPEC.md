@@ -1,6 +1,6 @@
 # Anchor Card Format v2 — Specification
 
-Status: **v2, in use.** Last changed 2026-12-25: what the apps support today (§8.3, §15); the format
+Status: **v2, in use.** Last changed 2026-12-28: what the apps support today (§8.3, §15); the format
 itself is unchanged. Before that, 2026-12-22: collapsible sections (§8.3), when apps write
 `data/insights.json` (§10); 2026-10-25: images (§8.3, §10, §12); 2026-10-24: references in the note are inlined (§9), card links (§8.3), statute files (§14).
 This document is the **single source of truth** for the card format. Every
@@ -228,8 +228,7 @@ The content is ordinary card text: tables, quotes, images and `[[id]]` work as u
 - Do not nest sections, and do not put a marker line (§8.2) inside one: a marker always switches the
   face, which leaves the section unclosed.
 - **Always close the section.** An app that does not support sections, or meets a broken one, SHOULD show
-  the tags as text so that nothing is hidden. The Mac app does not do this yet: a missing `</details>`
-  folds everything after it into the section.
+  the tags as text so that nothing is hidden. The Anchor apps do this (§15).
 - **Never hide the answer itself in one.** Android 0.9.0 and earlier show the tags as text (§15).
 
 ---
@@ -475,7 +474,8 @@ $ python3 tools/fetch_statutes.py --out <vault>/data/statutes 民法 刑法 憲�
 
 ## 15. What the apps support today (informative)
 
-Checked 2026-12-25 against the versions in the stores: iOS 1.14.0, Android 0.10.0, Mac App Store 1.2.0.
+Checked against the versions in the stores: iOS 1.14.0 and Android 0.10.0 on 2026-12-25,
+Mac App Store 1.3.0 on 2026-12-28.
 This section describes the apps, not the format: a card that uses something an app does not render is
 still a valid card.
 
@@ -487,13 +487,13 @@ still a valid card.
 | Headings, fenced code, horizontal rules in the body | yes | yes | yes |
 | Images (§8.3) | yes | yes | yes |
 | Collapsible sections (§8.3) | yes | yes | yes |
-| An unclosed `<details>` shown as text, nothing hidden (§8.3) | yes | yes | **no: folds everything after it** |
+| An unclosed `<details>` shown as text, nothing hidden (§8.3) | yes | yes | yes |
 | Links to other cards, `[[id]]` (§9) | yes | yes | yes |
 | Statute lookup (§14) | yes | yes | yes |
 | Writes `data/reviews/` | yes | yes | yes |
 | Writes `data/insights.json` | with Anchor Pro | no | with Anchor Pro |
 | Writes `data/fsrs.json` | no (reads it) | no (reads it) | yes, when you accept optimized parameters |
-| Sends fix requests to the `anchor-requests` branch (§10) | with Anchor Pro | with Anchor Pro | from 1.3.0, with Anchor Pro |
+| Sends fix requests to the `anchor-requests` branch (§10) | with Anchor Pro | with Anchor Pro | with Anchor Pro |
 
 An iPhone, iPad or Mac that already held a review history when it first opened the December 2026
 update keeps writing `data/insights.json` without Anchor Pro. In the same way, a device that already
